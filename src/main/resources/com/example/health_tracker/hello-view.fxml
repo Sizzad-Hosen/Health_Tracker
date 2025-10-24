@@ -1,0 +1,104 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.chart.BarChart?>
+<?import javafx.scene.chart.CategoryAxis?>
+<?import javafx.scene.chart.NumberAxis?>
+<?import javafx.scene.chart.PieChart?>
+<?import javafx.geometry.Insets?>
+
+<BorderPane xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.example.health_tracker.controllers.HealthController">
+
+    <!-- TOP: Title -->
+    <top>
+        <HBox spacing="10">
+            <padding>
+                <Insets top="12" right="12" bottom="12" left="12"/>
+            </padding>
+            <Label text="Health Tracker Pro" styleClass="app-title"/>
+        </HBox>
+    </top>
+
+    <!-- CENTER: Main Layout -->
+    <center>
+        <HBox spacing="12">
+            <padding>
+                <Insets top="12" right="12" bottom="12" left="12"/>
+            </padding>
+
+            <!-- LEFT: Input Form -->
+            <VBox spacing="10" prefWidth="300" styleClass="card">
+                <Label text="Add Daily Entry" styleClass="card-title"/>
+                <Label text="Date"/>
+                <DatePicker fx:id="datePicker" />
+                <Label text="Water (L)"/>
+                <TextField fx:id="waterField" promptText="e.g., 2.0"/>
+                <Label text="Sleep (hours)"/>
+                <TextField fx:id="sleepField" promptText="e.g., 7.5"/>
+                <Label text="Steps"/>
+                <TextField fx:id="stepsField" promptText="e.g., 5000"/>
+                <HBox spacing="8">
+                    <VBox>
+                        <Label text="BP (Systolic)"/>
+                        <TextField fx:id="bpSysField" promptText="e.g., 120"/>
+                    </VBox>
+                    <VBox>
+                        <Label text="BP (Diastolic)"/>
+                        <TextField fx:id="bpDiaField" promptText="e.g., 80"/>
+                    </VBox>
+                </HBox>
+                <Label text="Day Type"/>
+                <ChoiceBox fx:id="dayTypeChoice" prefWidth="200"/>
+                <Label text="Notes"/>
+                <TextArea fx:id="notesArea" promptText="Optional notes" prefRowCount="3"/>
+                <HBox spacing="8">
+                    <Button text="Add Entry" onAction="#handleAddEntry" styleClass="primary-btn"/>
+                    <Button text="Show Summary" onAction="#handleShowSummary"/>
+                </HBox>
+            </VBox>
+
+            <!-- CENTER: Table -->
+            <VBox spacing="8" prefWidth="420" styleClass="card">
+                <Label text="Previous Entries" styleClass="card-title"/>
+                <TableView fx:id="tableView" prefHeight="420">
+                    <columns>
+                        <TableColumn text="Date" fx:id="colDate" prefWidth="90"/>
+                        <TableColumn text="Water (L)" fx:id="colWater" prefWidth="70"/>
+                        <TableColumn text="Sleep (h)" fx:id="colSleep" prefWidth="70"/>
+                        <TableColumn text="Steps" fx:id="colSteps" prefWidth="70"/>
+                        <TableColumn text="BP" fx:id="colBP" prefWidth="80"/>
+                        <TableColumn text="Type" fx:id="colType" prefWidth="60"/>
+                        <TableColumn text="Notes" fx:id="colNotes" prefWidth="120"/>
+                    </columns>
+                </TableView>
+                <HBox spacing="8">
+                    <Button text="Export CSV" onAction="#handleExportCSV"/>
+                    <Button text="Save .txt" onAction="#handleSaveTxt"/>
+                    <Button text="Load .txt" onAction="#handleLoadTxt"/>
+                    <Button text="Clear All" onAction="#handleClearAll" styleClass="danger-btn"/>
+                </HBox>
+            </VBox>
+
+            <!-- RIGHT: Charts & Suggestions -->
+            <VBox spacing="8" prefWidth="360" styleClass="card">
+                <Label text="Weekly Summary" styleClass="card-title"/>
+                <BarChart fx:id="barChart" prefHeight="200" prefWidth="330">
+                    <xAxis>
+                        <CategoryAxis fx:id="barXAxis"/>
+                    </xAxis>
+                    <yAxis>
+                        <NumberAxis fx:id="barYAxis"/>
+                    </yAxis>
+                </BarChart>
+
+                <Label text="Distribution" styleClass="card-title small"/>
+                <PieChart fx:id="pieChart" prefHeight="150" prefWidth="330"/>
+
+                <Label text="Suggestions" styleClass="card-title small"/>
+                <TextArea fx:id="suggestionsArea" prefRowCount="6" editable="false"/>
+            </VBox>
+
+        </HBox>
+    </center>
+</BorderPane>
